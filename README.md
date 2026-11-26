@@ -21,6 +21,15 @@ is a fork of it. The parts below are mine and do not exist upstream:
 
 `native/` has 2,596 tests: `cd api && npm ci --omit=optional`, then `cd native && npm ci && npm test`.
 
+## How I built this with agents
+
+Most of the code in `native/` was written by coding agents that I directed, mainly Claude Code, with Cursor's agent on parts of workout logging and the training rules. The history shows it: 385 of my commits carry a Claude co-author tag, and 261 landed on a single day. I used the agents as fast implementers and kept the scope, the decisions and the checking for myself.
+
+- **I set the plan.** A product spec and phased plan in [`docs/sprints`](docs/sprints) scoped each phase. Design calls are written down with the options, the reason and when to revisit.
+- **Tests were the guardrail.** A change was done when its tests passed, not when the code looked right. The 2,596 tests in `native/` run in CI on pull requests and on pushes to main, and a test fails if a training rule drifts from its entry in [`docs/science`](docs/science/README.md).
+- **One change per commit.** Each commit does one thing, so any single change is easy to find, review and back out.
+- **The phone was the last check.** The simulator and device acceptance logs in `docs/sprints` record what I tried by hand before calling a phase done.
+
 ## Running it
 
 ```sh
