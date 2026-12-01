@@ -42,7 +42,6 @@ coach-auth/
 *.sqlite3
 
 # Local development instructions, notes, and tool artifacts
-AGENTS.md
 CLAUDE.md
 .local-work/
 .codex/
@@ -67,3 +66,18 @@ test-results/
 /main/light/
 /nutrition/dark/
 /nutrition/light/
+
+# docs/ allowlist: only maintained docs are tracked; new stray notes stay untracked
+docs/*
+!docs/ARCHITECTURE.md
+!docs/CHANGELOG.md
+!docs/README.md
+!docs/AI_COACH.md
+!docs/API.md
+!docs/DATA_IMPORTS.md
+!docs/ENGINEERING.md
+!docs/FAQ.md
+!docs/SELF_HOSTING.md
+!docs/SELF_HOSTING_HTTPS.md
+!docs/science/
+!docs/sprints/
